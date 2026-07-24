@@ -37,6 +37,15 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_custom_clippers: ^2.1.0
   smooth_page_indicator: ^2.0.1
+  bloc: ^9.2.0
+  flutter_bloc: ^9.1.1
+  shared_preferences: ^2.5.4
+  dio: ^5.9.1
+  shimmer: ^3.0.0
+  carousel_slider: ^5.1.2
+  url_launcher: ^6.3.2
+  flutter_secure_storage: ^10.3.1
+  expandable_text: ^2.3.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -69,8 +78,9 @@ flutter:
      - assets/images/dontknow.png
      - assets/images/empty_box.png
      - assets/images/logo.png
-     - assets/images/amazing/
+     - assets/images/amazing/amazing_box.png
      - assets/images/intro/
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

@@ -86,11 +86,13 @@ class CustomTheme {
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
     ),
   );
+
+
   static ThemeData darkTheme = ThemeData.light().copyWith(
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor:  Colors.grey.shade800,
     ),
-    textTheme: TextTheme(bodyMedium: TextStyle(color: Colors.white)),
+    textTheme: TextTheme(bodyMedium: TextStyle(color: Colors.white,fontFamily: 'bold')),
     primaryColor: primaryColor,
     scaffoldBackgroundColor: Colors.grey.shade800,
     useMaterial3: false,
@@ -105,7 +107,7 @@ class CustomTheme {
     //
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        foregroundColor: Colors.grey.shade800,
+        foregroundColor: Colors.white,
         shape: getShapeFunc(10),
         alignment: Alignment.center,
         backgroundColor: primaryColor,
@@ -126,6 +128,10 @@ class CustomTheme {
         foregroundColor: primaryColor,
       ),
     ),
+    cardTheme: CardThemeData(
+      color: Colors.grey.shade800,
+      elevation: 2,
+    ),
 
     appBarTheme: AppBarTheme(
       centerTitle: false,
@@ -136,7 +142,7 @@ class CustomTheme {
     //
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: textFieldColor,
+      fillColor:Colors.grey.shade800,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(7.5),
         gapPadding: 10,
