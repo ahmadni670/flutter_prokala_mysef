@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../const/responsive.dart';
 import '../../../const/shape/border_redius.dart';
 import '../../../const/shape/media_query.dart';
 import '../model/home_model.dart';
@@ -13,19 +14,22 @@ class BrandsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Padding(
       padding: const EdgeInsets.all(20),
       child: SizedBox(
         width: getAllWidth(context),
-        height: 180,
+        height:isMobile? 200.h:isTablet?310.h:200.h,
         child: GridView.builder(
           itemCount: homeModel.brands!.length,
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            crossAxisSpacing: 45,
-            mainAxisSpacing: 25,
+            crossAxisCount:isDesktop?8: 4,
+            crossAxisSpacing:isDesktop?10.w: 45.w,
+            mainAxisSpacing: isDesktop?0: 25.h,
           ),
           itemBuilder: (context, index) {
             return  homeModel.brands==null? SizedBox.shrink(): Container(
@@ -48,6 +52,8 @@ class BrandsWidget extends StatelessWidget {
                 ],
               ),
               child: FadeInImage(
+                // width: 150.w,
+                // height: 150.h,
                 placeholder: AssetImage('assets/images/logo.png'),
                 placeholderErrorBuilder: (context, error, stackTrace) =>
                     Container(),

@@ -11,6 +11,8 @@ import 'package:prokala_myself/features/public_features/widget/empty_widget.dart
 import 'package:prokala_myself/features/public_features/widget/error_screen_widget.dart';
 import 'package:prokala_myself/features/public_features/widget/search_widget.dart';
 
+import '../../../const/responsive.dart';
+
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -33,6 +35,9 @@ class _CartScreenState extends State<CartScreen> {
           create: (context) => CartBloc(CartRepository())..add(ShowCartEvent()),
           child: BlocConsumer<CartBloc, CartState>(
             builder: (context, state) {
+              final isMobile=Responsive.isMobile(context);
+              final isDesktop=Responsive.isDesktop(context);
+              final isTablet=Responsive.isTablet(context);
               if (state is CartLoadingState) {
                 return Center(child: CircularProgressIndicator());
               }
@@ -52,11 +57,11 @@ class _CartScreenState extends State<CartScreen> {
                                 itemBuilder: (context, index) {
                                   return SizedBox(
                                     width: getAllWidth(context),
-                                    height: getHeight(context, 0.25),
+                                    height:isMobile? getHeight(context, 0.25):isTablet?getHeight(context, 0.45):getHeight(context, 0.65),
                                     child: Column(
                                       children: [
                                         Row(
-                                          spacing: 7.sp,
+                                          spacing: 7.w,
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
                                           crossAxisAlignment:
@@ -70,7 +75,8 @@ class _CartScreenState extends State<CartScreen> {
                                                 showHelper[index].productImage!,
                                               ),
                                               width: 130.sp,
-                                              height: 130.sp,
+                                              height: 130.sp,imageErrorBuilder: (context, error, stackTrace) => Container(),
+                                              placeholderErrorBuilder: (context, error, stackTrace) => Container(),
                                             ),
 
                                             Column(
@@ -78,12 +84,18 @@ class _CartScreenState extends State<CartScreen> {
                                                   MainAxisAlignment.start,
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
-                                              spacing: 10.sp,
+                                              spacing: 10.h,
                                               children: [
-                                                Text(
+                                                Text( showHelper[index]
+                                                    .productTitle!
+                                                    .toString().length<10?
                                                   showHelper[index]
                                                       .productTitle!
-                                                      .toString(),
+                                                      .toString():
+                                                showHelper[index]
+                                                    .productTitle!
+                                                    .toString()
+                                                      .toString().substring(0,10),
                                                   style: TextStyle(
                                                     fontSize: 16.sp,
                                                     fontWeight: FontWeight.bold,

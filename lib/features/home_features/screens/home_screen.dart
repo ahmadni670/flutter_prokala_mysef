@@ -14,6 +14,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../const/responsive.dart';
 import '../../public_features/widget/error_screen_widget.dart';
 import '../../public_features/widget/search_widget.dart';
 import '../widget/amazing_widget.dart';
@@ -42,6 +43,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return RefreshIndicator(
       onRefresh: () async {
         BlocProvider.of<HomeBloc>(context).add(CallHomeEvent());
@@ -76,39 +80,48 @@ class _HomeScreenState extends State<HomeScreen> {
                                   CarouselWidget(homeModel: homeModel),
                                   BrandsWidget(homeModel: homeModel),
                                   AmazingsWidget(homeModel: homeModel),
-                                  SizedBox(height: 7.sp,),
+                                  SizedBox(height: 7.h,),
                                   RandomColSWidget(
                                     list: homeModel.random!,
-                                    title: 'محصولات پرفروش', height: 250, watchAllId: null,
+                                    title: 'محصولات پرفروش', height:
+                                  isMobile?340: isTablet?320:320
+                                  , watchAllId: null,
                                   ),
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(
                                       10.sp,
                                     ),
-                                    child: FadeInImage(
-                                      placeholder: AssetImage(
-                                        'assets/images/logo.png',
-                                      ),
-                                      placeholderErrorBuilder:
-                                          (context, error, stackTrace) =>
-                                          Container(),
-                                      image: NetworkImage(
-                                        homeModel.topBanner!.image!,
-                                      ),
+                                    child: SizedBox(
                                       width: getAllWidth(context),
-                                      height: getHeight(context, 0.15),
-                                      fit: BoxFit.cover,
-                                      imageErrorBuilder:
-                                          (context, error, stackTrace) =>
-                                          Image.asset(
-                                            'assets/images/logo.png',
-                                          ),
+                                      height: isMobile?110.h:isDesktop? 120.h:100.h,
+                                      // isMobile?320.h: isTablet?310.h:320.h,
+                                      child: FadeInImage(
+                                        placeholder: AssetImage(
+                                          'assets/images/logo.png',
+                                        ),
+                                        placeholderErrorBuilder:
+                                            (context, error, stackTrace) =>
+                                            Container(),
+                                        image: NetworkImage(
+                                          homeModel.topBanner!.image!,
+                                        ),
+
+                                        fit: BoxFit.cover,
+                                        placeholderFit: BoxFit.contain,
+                                        imageErrorBuilder:
+                                            (context, error, stackTrace) =>
+                                            Image.asset(
+                                              'assets/images/logo.png',
+                                            ),
+                                      ),
                                     ),
                                   ),
 
                                   RandomColSWidget(
                                     list: homeModel.colOne!,
-                                    title: homeModel.ColOneName, height: 350,
+                                    title: homeModel.ColOneName,
+                                      height:
+                                      isMobile?520: isTablet?580:650,
                                       watchAllId:homeModel.colOneId.toString(),
                                   ),
 

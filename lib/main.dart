@@ -44,6 +44,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
+      minTextAdapt: true,
       builder: (context, child) =>
           MultiBlocProvider(
             providers: [
@@ -70,7 +71,7 @@ class MyApp extends StatelessWidget {
                     GlobalCupertinoLocalizations.delegate,
                   ],
                   supportedLocales: const [Locale('fa')],
-                  initialRoute: SplashScreen.ScreenName,
+                  initialRoute: BottomNavBarScreen.ScreenName,
                   routes: {
                     SplashScreen.ScreenName: (context) => SplashScreen(),
                     IntroScreen.ScreenName: (context) => IntroScreen(),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:prokala_myself/const/responsive.dart';
 import 'package:prokala_myself/const/shape/media_query.dart';
 import 'package:prokala_myself/const/theme/colors.dart';
 import 'package:prokala_myself/features/authication_features/services/auth_repository.dart';
@@ -32,38 +33,40 @@ class _AuthScreenState extends State<AuthScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ClipPath(
-          clipper: WaveClipperTwo(),
-          child: Container(
-            height: getHeight(context, 0.22),
-            color: primaryColor,
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ClipPath(
+            clipper: WaveClipperTwo(),
+            child: Container(
+              height: getHeight(context, 0.22),
+              color: primaryColor,
+            ),
           ),
-        ),
-        BlocProvider(
-          create: (context) => AuthBloc(AuthRepository()),
-          child: BlocConsumer<AuthBloc, AuthState>(
-            listener: (context, state) {
-              if(state is AuthErrorState){
-getSnackBarWidget(context,state.errorMessage.errorMsg!, primaryColor);
-              }
-              if(state is AuthCompletedState){
-                SecureStorage().saveUserToken(state.token);
-                Navigator.pushNamedAndRemoveUntil(context,BottomNavBarScreen.ScreenName,(route) => false,);
-                getSnackBarWidget(context,'با موفقیت وارد شدید', Colors.green);
-
-              }
-            },
-            builder: (context, state) {
-              if(state is AuthLoadingState){
-                return CircularProgressIndicator();
-              }
-              return Auth_screen_widgets(globalKey: _globalKey, controller: _controller);
-            },
+          BlocProvider(
+            create: (context) => AuthBloc(AuthRepository()),
+            child: BlocConsumer<AuthBloc, AuthState>(
+              listener: (context, state) {
+                if(state is AuthErrorState){
+      getSnackBarWidget(context,state.errorMessage.errorMsg!, primaryColor);
+                }
+                if(state is AuthCompletedState){
+                  SecureStorage().saveUserToken(state.token);
+                  Navigator.pushNamedAndRemoveUntil(context,BottomNavBarScreen.ScreenName,(route) => false,);
+                  getSnackBarWidget(context,'با موفقیت وارد شدید', Colors.green);
+      
+                }
+              },
+              builder: (context, state) {
+                if(state is AuthLoadingState){
+                  return CircularProgressIndicator();
+                }
+                return Auth_screen_widgets(globalKey: _globalKey, controller: _controller);
+              },
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -80,6 +83,8 @@ class Auth_screen_widgets extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDesTop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Center(
       child: Form(
         key: _globalKey,
@@ -109,20 +114,28 @@ class Auth_screen_widgets extends StatelessWidget {
               ),
               SizedBox(width: 30.sp,),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  fixedSize: Size(
-                      getWidth(context, 0.7),
-                      getHeight(context, 0.06)),
+                style: ElevatedButton.styleFrom(alignment: Alignment.center,
+                  fixedSize: isDesTop?Size(
+                      getWidth(context, 0.4),
+                      getHeight(context, 0.08)):
+                  isTablet?Size(
+                      getWidth(context, 0.35),
+                      getHeight(context, 0.06)):
+                  Size(
+                      getWidth(context, 0.5),
+                      getHeight(context, 0.06))
                 ),
                 onPressed: () {
                   if(_globalKey.currentState!.validate())
                     {BlocProvider.of<AuthBloc>(context).add(CallAuthEvent(_controller.text));}
                 },
-                child: Text(
-                  'احراز هویت',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                child: Center(
+                  child: Text(
+                    'احراز هویت',
+                    style: TextStyle(
+                      fontSize:isDesTop? 10.sp:isTablet?10.sp:14.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),

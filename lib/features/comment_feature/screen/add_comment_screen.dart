@@ -9,6 +9,8 @@ import 'package:prokala_myself/features/comment_feature/services/comment_reposit
 import 'package:prokala_myself/features/public_features/widget/snack_bar_widget.dart';
 import 'package:prokala_myself/features/public_features/widget/textformfield_multy_line.dart';
 
+import '../../../const/responsive.dart';
+
 class AddCommentScreen extends StatefulWidget {
   const AddCommentScreen({super.key});
 
@@ -31,6 +33,9 @@ class _AddCommentScreenState extends State<AddCommentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     final Map<String, dynamic> arguments =
     ModalRoute
         .of(context)!
@@ -44,7 +49,7 @@ class _AddCommentScreenState extends State<AddCommentScreen> {
           child: Padding(
             padding: const EdgeInsets.all(10),
             child: Column(
-              spacing: 20.sp,
+              spacing: 20.h,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -71,10 +76,12 @@ class _AddCommentScreenState extends State<AddCommentScreen> {
                               floatingLabelBehavior: FloatingLabelBehavior.auto,
                               controller: _controller,
                               icon: Icon(Icons.edit)),
-                          SizedBox(height: 60.sp,),
+                          SizedBox(height: 60.h,),
                           ElevatedButton(
-                            style: ElevatedButton.styleFrom(fixedSize: Size(
-                                getWidth(context, 0.9), 45.sp)),
+                            style: ElevatedButton.styleFrom(fixedSize:isMobile? Size(
+                                getWidth(context, 0.9), 45.h): Size(
+                                getWidth(context, 0.6), 75.h)
+                            ),
                             onPressed: () {
                               if (commentKey.currentState!.validate()) {
                                 BlocProvider.of<CommentBloc>(context).add(

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:prokala_myself/const/shape/media_query.dart';
 import 'package:prokala_myself/features/search_feature/screen/search_screen.dart';
 
 import '../../../const/responsive.dart';
@@ -13,6 +14,8 @@ class SearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return SliverAppBar(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -21,43 +24,37 @@ class SearchWidget extends StatelessWidget {
       backgroundColor: Theme
           .of(context)
           .scaffoldBackgroundColor,
-      toolbarHeight: Responsive.isTablet(context) ? 80 : 65,
-      flexibleSpace: Center(
-        child: GestureDetector(
-          onTap: (){
-            Navigator.of(context).pushNamed(SearchScreen.screenName);
-          },
-          child: SizedBox(
-            height: Responsive.isTablet(context) ? 60 : 45,
-            child: Row(
-              spacing: 8.sp,
+      toolbarHeight:isDesktop ? 60 :isTablet? 65: 60,
+      flexibleSpace: GestureDetector(
+        onTap: (){
+          Navigator.of(context).pushNamed(SearchScreen.screenName);
+        },
+        child: Row(
+          spacing: 8.sp,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 5),
+              child: Icon(Icons.search),
+            ),
+            Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 5),
-                  child: Icon(Icons.search),
+                Text(
+                  'جست و جو در ',
+                  style: TextStyle(fontSize:isDesktop? 11.sp:isTablet?13.sp:15.sp, fontFamily: 'bold'),
                 ),
-                Row(
-                  children: [
-                    Text(
-                      'جست و جو در ',
-                      style: TextStyle(fontSize: 17.sp, fontFamily: 'bold'),
-                    ),
-                    Text(
-                      'پروکالا',
-                      style: TextStyle(
-                        fontSize: 17.sp,
-                        fontWeight: FontWeight.bold,
-                        color: primaryColor,
-                      ),
-                    ),
-                  ],
+                Text(
+                  'پروکالا',
+                  style: TextStyle(
+                    fontSize:isDesktop? 11.sp:isTablet?13.sp:15.sp,
+                    fontWeight: FontWeight.bold,
+                    color: primaryColor,
+                  ),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
-      // print(state.runtimeType);
     );
   }
 }

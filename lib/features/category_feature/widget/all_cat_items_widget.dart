@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../const/responsive.dart';
 import '../../detail_product_features/model/detail_model.dart' hide Product;
 import '../../detail_product_features/screens/detail_screen.dart';
 import 'package:prokala_myself/features/category_feature/model/all_category_model.dart';
@@ -12,6 +13,9 @@ class AllCatItemsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return ListView.separated(
       itemCount: allCatHelper.length,
       itemBuilder: (context, index) {
@@ -35,23 +39,26 @@ class AllCatItemsWidget extends StatelessWidget {
                   MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: FadeInImage(
-                        width: 80.sp,
-                        height: 80.sp,
-                        placeholder: AssetImage(
-                          'assets/images/logo.png',
+                      child: SizedBox(
+                        width:isMobile? 80.w:isTablet?120.w:130.w,
+                        height: isMobile?80.h:isTablet?120.h:130.h,
+                        child: FadeInImage(
+
+                          placeholder: AssetImage(
+                            'assets/images/logo.png',
+                          ),
+                          placeholderErrorBuilder:
+                              (context, error, stackTrace) =>
+                              Container(),
+                          image: NetworkImage(
+                            allCatHelper[index].productImage!,
+                          ),
+                          imageErrorBuilder:
+                              (context, error, stackTrace) =>
+                              Image.asset(
+                                'assets/images/logo.png',
+                              ),
                         ),
-                        placeholderErrorBuilder:
-                            (context, error, stackTrace) =>
-                            Container(),
-                        image: NetworkImage(
-                          allCatHelper[index].productImage!,
-                        ),
-                        imageErrorBuilder:
-                            (context, error, stackTrace) =>
-                            Image.asset(
-                              'assets/images/logo.png',
-                            ),
                       ),
                     ),
                     Expanded(
@@ -68,14 +75,14 @@ class AllCatItemsWidget extends StatelessWidget {
                                 .productTitle!
                                 .substring(0, 18),
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize:isDesktop?12.sp:isTablet?15.sp: 16.sp,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
                             allCatHelper[index].productPrice!,
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize:isDesktop?12.sp:isTablet?15.sp: 16.sp,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

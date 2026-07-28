@@ -6,6 +6,7 @@ import 'package:prokala_myself/const/theme/theme.dart';
 import 'package:prokala_myself/features/detail_product_features/screens/detail_screen.dart';
 import 'package:prokala_myself/features/public_features/logic/change_theme_cubit.dart';
 
+import '../../../const/responsive.dart';
 import '../../../const/shape/border_redius.dart';
 import '../../../const/shape/media_query.dart';
 import '../../../const/theme/colors.dart';
@@ -19,10 +20,13 @@ class AmazingsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Container(
       decoration: BoxDecoration(color: primaryColor),
       width: getAllWidth(context),
-      height: getHeight(context, 0.28),
+      height:isMobile? getHeight(context, 0.28): getHeight(context, 0.41),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
@@ -36,7 +40,7 @@ class AmazingsWidget extends StatelessWidget {
                   Text(
                     'پیشنهادهای ویژه',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize:isDesktop?13.sp: 18.sp,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'bold',
                       color: Theme
@@ -46,7 +50,9 @@ class AmazingsWidget extends StatelessWidget {
                   ),
                   Image.asset(
                     'assets/images/amazing/amazing_box.png',
-                    width: getWidth(context, 0.33),
+                    width:isMobile? getWidth(context, 0.27):isDesktop?getWidth(context, 0.15):
+                    getWidth(context, 0.20)
+                    // height: getHeight(context, 0.7),
                   ),
                 ],
               ),
@@ -84,17 +90,19 @@ class AmazingsWidget extends StatelessWidget {
                         FadeInImage(
                           placeholder: AssetImage(
                             'assets/images/logo.png',
+
                           ),
                           // height: getHeight(context, 0.4),
                           placeholderErrorBuilder:
                               (context, error, stackTrace) => Container(),
                           image: NetworkImage(helperAmazing.image!),
-                          width: getWidth(context, 0.29),
-                          height: getWidth(context, 0.29),
+                          width: getWidth(context, 0.22),
+                          height: getWidth(context, 0.22),
                           fit: BoxFit.cover,
+                      placeholderFit: BoxFit.contain,
                           imageErrorBuilder:
-                              (context, error, stackTrace) =>
-                              Image.asset('assets/images/logo.png'),
+                              (context, error, stackTrace) =>Container()
+                              // Image.asset('assets/images/logo.png'),
                         ),
                         Expanded(
                           child: Text(

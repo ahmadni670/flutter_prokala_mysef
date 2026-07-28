@@ -8,6 +8,7 @@ import 'package:prokala_myself/features/favorite_features/logic/bloc/favorite_bl
 import 'package:prokala_myself/features/favorite_features/model/favorite_model.dart';
 import 'package:prokala_myself/features/public_features/function/number_to_three.dart';
 
+import '../../../const/responsive.dart';
 import '../model/favorite_model.dart';
 import '../services/favorite_repository.dart';
 
@@ -18,6 +19,9 @@ class FavoriteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: BlocProvider(
@@ -53,25 +57,28 @@ class FavoriteScreen extends StatelessWidget {
                             return Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                FadeInImage(
-                                  width: 80.sp,
-                                  placeholder: AssetImage(
-                                    'assets/images/logo.png',
+                                SizedBox(
+                                  width:isMobile? 80.w:110.w,
+                                  height:isMobile? 80.h:110.h,
+                                  child: FadeInImage(
+                                    placeholder: AssetImage(
+                                      'assets/images/logo.png',
+                                    ),
+                                    placeholderErrorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Container(),
+                                    image: NetworkImage(favHelper.productImage!),
+                                    imageErrorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset('assets/images/logo.png'),
                                   ),
-                                  placeholderErrorBuilder:
-                                      (context, error, stackTrace) =>
-                                          Container(),
-                                  image: NetworkImage(favHelper.productImage!),
-                                  imageErrorBuilder:
-                                      (context, error, stackTrace) =>
-                                          Image.asset('assets/images/logo.png'),
                                 ),
                                 Column(
                                   children: [
-                                    Text(
-                                      favHelper.productTitle!,
+                                    Text(favHelper.productTitle!.length<10?
+                                      favHelper.productTitle!:favHelper.productTitle!.substring(0,10),
                                       style: TextStyle(
-                                        fontSize: 14.sp,
+                                        fontSize:isMobile? 14.sp:12.sp,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
                                       ),
@@ -79,7 +86,7 @@ class FavoriteScreen extends StatelessWidget {
                                     Text(
                                       getFormatPrice(favHelper.productPrice!),
                                       style: TextStyle(
-                                        fontSize: 13.sp,
+                                        fontSize:isMobile? 13.sp:11.sp,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
                                       ),
@@ -104,7 +111,7 @@ class FavoriteScreen extends StatelessWidget {
                                   child: Text(
                                     'حذف علاقه مندی',
                                     style: TextStyle(
-                                      fontSize: 16.sp,
+                                      fontSize:isMobile? 16.sp:14.sp,
                                       fontWeight: FontWeight.bold,
                                       color: primaryColor,
                                     ),

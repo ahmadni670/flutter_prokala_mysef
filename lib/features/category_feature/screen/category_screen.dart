@@ -10,6 +10,8 @@ import 'package:prokala_myself/features/home_features/widget/shimmer_widget.dart
 import 'package:prokala_myself/features/public_features/widget/error_screen_widget.dart';
 import 'package:prokala_myself/features/public_features/widget/search_widget.dart';
 
+import '../../../const/responsive.dart';
+
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
 
@@ -78,6 +80,9 @@ class CategortItemsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return ListView.builder(
       itemCount: categoryModel.category!.length,
       itemBuilder: (context, index) {
@@ -90,14 +95,14 @@ class CategortItemsWidget extends StatelessWidget {
               Text(
                 CatHelper.title!,
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize:isDesktop?12.sp:isTablet?16.sp: 16.sp,
                   fontFamily: 'bold',
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              Container(
+              SizedBox(
                 width: getAllWidth(context),
-                height: getHeight(context, 0.22),
+                height:isMobile?getHeight(context, 0.35): getHeight(context, 0.5),
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: CatHelper.subCategory!.length,
@@ -122,31 +127,33 @@ class CategortItemsWidget extends StatelessWidget {
                               ),
                               child: Column(
                                 children: [
-                                  FadeInImage(
-                                    placeholder: AssetImage(
-                                      'assets/images/logo.png',
+                                  SizedBox(
+                                  width:isMobile? getWidth(context, 0.35):isTablet?getWidth(context, 0.23):getWidth(context, 0.20),
+                              height: isMobile? getHeight(context, 0.25):isTablet?getHeight(context, 0.23):getHeight(context, 0.20),
+                                    child: FadeInImage(
+                                      placeholder: AssetImage(
+                                        'assets/images/logo.png',
+                                      ),
+                                      placeholderErrorBuilder:
+                                          (context, error, stackTrace) =>
+                                              Container(),
+                                      image: NetworkImage(
+                                        CatHelper.subCategory![index].image!,
+                                      ),
+
+                                      fit: BoxFit.contain,
+                                      imageErrorBuilder:
+                                          (context, error, stackTrace) =>
+                                              Image.asset(
+                                                'assets/images/logo.png',
+                                              ),
                                     ),
-                                    // height: getHeight(context, 0.4),
-                                    placeholderErrorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Container(),
-                                    image: NetworkImage(
-                                      CatHelper.subCategory![index].image!,
-                                    ),
-                                    width: getWidth(context, 0.29),
-                                    height: getWidth(context, 0.29),
-                                    fit: BoxFit.cover,
-                                    imageErrorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Image.asset(
-                                              'assets/images/logo.png',
-                                            ),
                                   ),
-                                  SizedBox(height: 10.sp),
+                                  SizedBox(height: 10.h),
                                   Text(
                                     CatHelper.subCategory![index].title!,
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize:isDesktop?11.sp:isTablet?14.sp: 16.sp,
                                       fontFamily: 'bold',
                                       fontWeight: FontWeight.bold,
                                     ),

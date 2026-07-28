@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prokala_myself/features/authication_features/screens/auth_screen.dart';
 
+import '../../../const/responsive.dart';
 import '../../../const/theme/colors.dart';
 import '../../cart_feature/logic/cart_bloc.dart';
 import '../../cart_feature/services/cart_repository.dart';
@@ -20,6 +21,9 @@ class BottomCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Card(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -55,15 +59,14 @@ class BottomCardWidget extends StatelessWidget {
                           ? ElevatedButton(
                         onPressed: null,
                         child: Text(
-                          'به سبد خرید اضافه شده',
+                          'اضافه شده',
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize:isMobile?18.sp: 15.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       )
                           : ElevatedButton(
-                        ///TODO relation between add and show cart
                         onPressed: () {
                           BlocProvider.of<CartBloc>(
                             context,
@@ -72,7 +75,7 @@ class BottomCardWidget extends StatelessWidget {
                         child: Text(
                           'خرید',
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize:isMobile?18.sp: 15.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -83,9 +86,9 @@ class BottomCardWidget extends StatelessWidget {
 
                       },
                       child: Text(
-                        'لطفا وارد حساب کاربری شوید',
+                        'ابتدا وارد شوید',
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize:isMobile?16.sp: 15.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -98,7 +101,7 @@ class BottomCardWidget extends StatelessWidget {
           helper.percent == '0' || helper.totalPrice == 0
               ? Text(
             '${getFormatPrice(helper.product!.defaultPrice!)} تومان ',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize:isMobile?18.sp: 15.sp, fontWeight: FontWeight.bold),
           )
               : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -111,7 +114,7 @@ class BottomCardWidget extends StatelessWidget {
                   child: Text(
                     '${helper.percent!}%',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize:isMobile?18.sp: 15.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -123,7 +126,7 @@ class BottomCardWidget extends StatelessWidget {
                   Text(
                     '${getFormatPrice(helper.product!.defaultPrice!)} تومان ',
                     style: TextStyle(
-                      fontSize: 17.sp,
+                      fontSize: isDesktop?15.sp:17.sp,
                       fontWeight: FontWeight.bold,
                       decoration: TextDecoration.lineThrough,
                       decorationThickness: 2.5,
@@ -131,7 +134,7 @@ class BottomCardWidget extends StatelessWidget {
                   ),
                   Text(
                     style: TextStyle(
-                      fontSize: 17.sp,
+                      fontSize:isDesktop?15.sp: 17.sp,
                       fontWeight: FontWeight.bold,
                     ),
                     '${getFormatPrice(helper.totalPrice!.toString())} تومان ',

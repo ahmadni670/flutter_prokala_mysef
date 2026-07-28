@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prokala_myself/features/category_feature/screen/all_category_screen.dart';
 import 'package:prokala_myself/features/detail_product_features/screens/detail_screen.dart';
 
+import '../../../const/responsive.dart';
 import '../../../const/shape/media_query.dart';
 import '../../../const/theme/colors.dart';
 
@@ -18,6 +19,9 @@ class RandomColSWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -27,20 +31,20 @@ class RandomColSWidget extends StatelessWidget {
             title!,
             style: TextStyle(
               fontFamily: 'bold',
-              fontSize: 17.sp,
+              fontSize:isDesktop?13.sp: 18.sp,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
         SizedBox(
           width: getAllWidth(context),
-          height: height.sp,
+          height: height.h,
           child: GridView.builder(
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: list.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
+              crossAxisCount:isMobile?3: 4,
             ),
             itemBuilder: (context, index) {
               return GestureDetector(
@@ -48,13 +52,20 @@ class RandomColSWidget extends StatelessWidget {
                   Navigator.of(context).pushNamed(DetailScreen.screenName,
                       arguments: {'product_id': list[index].id});
                 },
-                child: FadeInImage(
-                  placeholder: AssetImage('assets/images/logo.png'),
-                  placeholderErrorBuilder: (context, error, stackTrace) =>
-                      Container(),
-                  image: NetworkImage(list[index].image),
-                  imageErrorBuilder: (context, error, stackTrace) =>
-                      Image.asset('assets/images/logo.png'),
+                child: Center(
+                  child: SizedBox(
+                    width:isMobile?110.w:isDesktop? 120.w:100.w,
+                    height: isMobile?110.h:isDesktop? 120.h:100.h,
+                    child: FadeInImage(
+
+                      placeholder: AssetImage('assets/images/logo.png'),
+                      placeholderErrorBuilder: (context, error, stackTrace) =>
+                          Container(),
+                      image: NetworkImage(list[index].image),
+                      imageErrorBuilder: (context, error, stackTrace) =>
+                          Image.asset('assets/images/logo.png'),
+                    ),
+                  ),
                 ),
               );
             },
@@ -67,7 +78,7 @@ class RandomColSWidget extends StatelessWidget {
             );
           },
               child: Text('مشاهده همه', style: TextStyle(color: primaryColor,
-                  fontSize: 18.sp,
+                  fontSize:isDesktop?11.sp: 18.sp,
                   fontWeight: FontWeight.bold)),
               ),
         ),

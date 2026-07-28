@@ -49,7 +49,7 @@ class CarouselWidget extends StatelessWidget {
             );
           },
           options: CarouselOptions(
-            height: 120.sp,
+            height: 150.h,
             viewportFraction: 0.9,
             initialPage: 0,
             reverse: false,

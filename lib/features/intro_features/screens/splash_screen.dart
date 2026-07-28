@@ -43,6 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
+    final isTablet = Responsive.isTablet(context);
     return Scaffold(
       backgroundColor: primaryColor,
       body: Center(
@@ -54,13 +55,15 @@ class _SplashScreenState extends State<SplashScreen> {
               CircleAvatar(
                 backgroundColor: Colors.white,
                 radius: isDesktop
-                    ? getWidth(context, 0.05)
-                    : getWidth(context, 0.175),
+                    ? getWidth(context, 0.06)
+                    :isTablet?getWidth(context, 0.09):
+                getWidth(context, 0.175),
                 child: Image.asset(
                   'assets/images/logo.png',
                   width: isDesktop
-                      ? getWidth(context, 0.05)
-                      : getWidth(context, 0.175),
+                      ? getWidth(context, 0.06)
+                      :isTablet?getWidth(context, 0.09):
+                  getWidth(context, 0.175),
                 ),
               ),
               SizedBox(height: 10.sp),
@@ -68,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 'pro kala',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: isDesktop ? 11.sp : 17.sp,
+                  fontSize: isDesktop ? 11.sp :isTablet?12.sp: 17.sp,
                   fontFamily: 'bold',
                 ),
               ),
@@ -76,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 'www.programmingShow.ir',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: isDesktop ? 8.sp : 17.sp,
+                  fontSize: isDesktop ? 8.sp :isTablet?12.sp: 17.sp,
                   fontFamily: 'normal',
                 ),
               ),

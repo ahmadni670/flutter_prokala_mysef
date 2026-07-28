@@ -9,6 +9,8 @@ import 'package:prokala_myself/features/comment_feature/screen/add_comment_scree
 import 'package:prokala_myself/features/comment_feature/services/comment_repository.dart';
 import 'package:prokala_myself/features/public_features/logic/token_check_cubit.dart';
 
+import '../../../const/responsive.dart';
+
 class ShowCommentScreen extends StatelessWidget {
   const ShowCommentScreen({super.key});
 
@@ -16,15 +18,18 @@ class ShowCommentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     final Map<String, dynamic> arguments =
         ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(centerTitle: true,
         title: Text(
           'دیدگاه ها',
           style: TextStyle(
             color: Colors.black,
-            fontSize: 20.sp,
+            fontSize:isDesktop?15.sp: 16.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -44,11 +49,12 @@ class ShowCommentScreen extends StatelessWidget {
                   Text(
                     'ثبت نظر  ',
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontFamily: 'bold',
+                      fontSize:isDesktop?14.sp: 13.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Icon(Icons.add_comment_outlined),
+                  Icon(Icons.add_comment_outlined,size:30 ,),
                 ],
               ),
             );
@@ -62,11 +68,11 @@ class ShowCommentScreen extends StatelessWidget {
                 Text(
                   'ورود به حساب کاربری  ',
                   style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
+                    fontSize:isDesktop?14.sp: 13.sp,
+                    fontWeight: FontWeight.bold,fontFamily: 'bold'
                   ),
                 ),
-                Icon(Icons.arrow_forward),
+                Icon(Icons.arrow_forward,size: 30,),
               ],
             ),
           );
@@ -94,10 +100,12 @@ class ShowCommentScreen extends StatelessWidget {
                   child: state.commentModel.allComments!.isEmpty
                       ? Center(
                           child: Column(
-                            spacing: 50.sp,
+                            spacing: 50.h,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset('assets/images/empty_box.png'),
+                              Image.asset('assets/images/empty_box.png',width: isMobile?150.w:300.w,
+                              height: isMobile?150.h:300.h,
+                              ),
                               Text(
                                 'دیدگاهی درباره این محصول وجود ندارد!',
                                 style: TextStyle(fontSize: 18.sp,fontWeight: FontWeight.bold),
@@ -119,18 +127,18 @@ class ShowCommentScreen extends StatelessWidget {
                                     Text(
                                       commentHelper[index].fullname!,
                                       style: TextStyle(
-                                        fontSize: 18.sp,
+                                        fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     Text(
                                       commentHelper[index].comment!,
-                                      style: TextStyle(fontSize: 16.sp),
+                                      style: TextStyle(fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,),
                                     ),
                                     Text(
                                       commentHelper[index].date!,
                                       style: TextStyle(
-                                        fontSize: 16.sp,
+                                        fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -138,7 +146,7 @@ class ShowCommentScreen extends StatelessWidget {
                                         ? Text(
                                             'بدون پاسخ',
                                             style: TextStyle(
-                                              fontSize: 16.sp,
+                                              fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           )
@@ -148,7 +156,7 @@ class ShowCommentScreen extends StatelessWidget {
                                                 TextSpan(
                                                   text: 'پاسخ ادمین: ',
                                                   style: TextStyle(
-                                                    fontSize: 16.sp,
+                                                    fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
@@ -156,7 +164,7 @@ class ShowCommentScreen extends StatelessWidget {
                                                   text: commentHelper[index]
                                                       .commentReplay!,
                                                   style: TextStyle(
-                                                    fontSize: 16.sp,
+                                                    fontSize:isDesktop?14.sp:isTablet?14.sp: 18.sp,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),

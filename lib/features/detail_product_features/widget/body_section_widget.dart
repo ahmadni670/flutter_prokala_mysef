@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prokala_myself/const/shape/shape.dart';
 import 'package:prokala_myself/features/comment_feature/screen/show_comment_screen.dart';
 
+import '../../../const/responsive.dart';
 import '../../../const/shape/media_query.dart';
 import '../../../const/theme/colors.dart';
 import '../model/detail_model.dart';
@@ -22,6 +23,9 @@ class BodySectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile=Responsive.isMobile(context);
+    final isDesktop=Responsive.isDesktop(context);
+    final isTablet=Responsive.isTablet(context);
     return Expanded(
       child: SingleChildScrollView(
         child: Column(
@@ -30,9 +34,11 @@ class BodySectionWidget extends StatelessWidget {
           children: [
             SizedBox(
               width: getAllWidth(context),
-              height: getHeight(context, 0.3),
+              height:isMobile? getHeight(context, 0.3):getHeight(context, 0.37),
               child: carrousel.isEmpty
-                  ? Image.network(helper.product!.image!)
+                  ? Image.network(helper.product!.image!,
+
+                fit: BoxFit.contain,)
                   : CarroselWidget(carouselHelper: carrousel),
             ),
 
@@ -52,7 +58,7 @@ class BodySectionWidget extends StatelessWidget {
               linkColor: primaryColor,
               style: TextStyle(fontSize: 15.sp),
             ),
-            SizedBox(height: 7.sp),
+            SizedBox(height: 7.h),
             helper.userComment!.isEmpty?SizedBox.shrink()
            : GestureDetector(
               onTap: (){
@@ -92,7 +98,7 @@ class BodySectionWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20.sp),
+                  SizedBox(height: 20.h),
                   SizedBox(
                     width: getAllWidth(context),
                     height: getHeight(context, 0.2),
@@ -103,7 +109,7 @@ class BodySectionWidget extends StatelessWidget {
                         return Card(
                           shape: getShapeFunc(10),
                           child: Column(
-                            spacing: 5.sp,
+                            spacing: 5.h,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(helper.userComment![index].fullName!,style: TextStyle(
@@ -135,7 +141,7 @@ class BodySectionWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'نظرات خود را در مورد محصول یادداشت کنید',
+                    'نظر خود را  یادداشت کنید',
                     style: TextStyle(
                       fontSize: 15.sp,
                       fontWeight: FontWeight.bold,
